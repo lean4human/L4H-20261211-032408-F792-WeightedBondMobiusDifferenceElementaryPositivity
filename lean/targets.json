@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-032408-F792-WeightedBondMobiusDifferenceElementaryPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite graph with $n$ vertices and $k$ connected components. For every subgraph $H$ of $G$ with the same $n$ vertices and the same $k$ connected components, prove or disprove that the signed difference of their Möbius symmetric functions\n\n$$(-1)^{n-k}(M_G(\\mathbf{x})-M_H(\\mathbf{x}))$$\n\nis elementary-positive (e-positive).\n\nEquivalently, putting $d=n-k$, are there nonnegative integers $a_\\lambda$ for all integer partitions $\\lambda\\vdash d$ such that\n\n$$(-1)^d(M_G(\\mathbf{x})-M_H(\\mathbf{x}))=\\sum_{\\lambda\\vdash d} a_\\lambda e_\\lambda(\\mathbf{x})?$$\n\nHere $e_\\lambda=\\prod_{j=1}^{\\ell(\\lambda)}e_{\\lambda_j}$, where $e_j$ is the elementary symmetric function of degree $j$. The graphs may be disconnected. No chordality or common perfect labeling is assumed.",
+          "title": "Elementary positivity of weighted bond Möbius differences (González D’León–Wachs Conjecture 6.21(2))",
+          "value": "The conjecture asks for coefficientwise monotonicity in the elementary basis of the sign-normalized Möbius symmetric graph invariant under edge addition preserving the connected components. It extends the chordal comparison to arbitrary finite graphs and strengthens the single-graph elementary positivity claim."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有 $n$ 个顶点、$k$ 个连通分量的有限图。对 $G$ 的每一个具有相同 $n$ 个顶点和相同 $k$ 个连通分量的子图 $H$，证明或否证其莫比乌斯对称函数的符号修正差\n\n$$(-1)^{n-k}(M_G(\\mathbf{x})-M_H(\\mathbf{x}))$$\n\n为初等正（e-正）。\n\n等价地，令 $d=n-k$，是否存在以 $d$ 的整数分拆 $\\lambda\\vdash d$ 为下标的非负整数 $a_\\lambda$，满足下列等式？\n\n$$(-1)^d(M_G(\\mathbf{x})-M_H(\\mathbf{x}))=\\sum_{\\lambda\\vdash d} a_\\lambda e_\\lambda(\\mathbf{x})$$\n\n其中 $e_\\lambda=\\prod_{j=1}^{\\ell(\\lambda)}e_{\\lambda_j}$，$e_j$ 为 $j$ 次初等对称函数。图允许不连通，且不要求为弦图或具有共同完美标号。",
+          "title": "带权键莫比乌斯对称函数之差的初等正性（González D’León–Wachs 猜想 6.21(2)）",
+          "value": "该猜想研究保留连通分量的添边操作下，符号修正莫比乌斯对称函数在初等基中的逐系数单调性。它把弦图比较推广到任意有限图，并加强单图初等正性猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafael S. González D’León",
+          "Michelle L. Wachs"
+        ],
+        "locator": "Conjecture 6.21, part (2), arXiv:2608.08692v1, pages 49–50.",
+        "path": "README.md",
+        "prior_credit": "González D’León and Wachs formulated the conjecture and proved the comparison for perfectly labeled chordal graphs in Corollary 6.20. The unrestricted comparison is posed as a conjecture in the fixed source.",
+        "revision": "47e598603b94cd32fe6169db939bbe977294cf3f",
+        "sha256": "e4e9b40d14d1783095821931b5119543c510b3c3f7e4d193cf8c61a628d02777"
+      },
+      "state": "preparing",
+      "target_digest": "61dd867e79951d8ae829d371a32cbc42cb0d31f7013357de6d81231cc886e774"
+    }
+  }
 }
