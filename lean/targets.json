@@ -24,6 +24,30 @@
           "value": "该猜想研究保留连通分量的添边操作下，符号修正莫比乌斯对称函数在初等基中的逐系数单调性。它把弦图比较推广到任意有限图，并加强单图初等正性猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "Disconnected graphs, isolated vertices, equality of two graphs and degree zero are included. In the degree-zero case the unit elementary basis element corresponds to the empty integer partition. Elementary functions above the finite color count specialize to zero.",
+        "correspondence": {
+          "conclusion": "The supergraph invariant minus the subgraph invariant, multiplied by the sign determined by their common degree, must admit an elementary expansion with nonnegative integer coefficients.",
+          "correspondence": "Proposition 5.3 and the specialization formula on page 32 identify the finite polynomial with the corresponding infinite-variable specialization. A single common elementary coefficient family for all positive color counts is equivalent to the full homogeneous symmetric-function identity.",
+          "definitions": "The target encodes connected-block partitions with least-vertex representatives, weak-composition weights, weight-domination refinement, the incidence Möbius recurrence, the maximal-element monomial sum and elementary products indexed by integer partition multiplicities.",
+          "hypotheses": "All finite graphs and their spanning subgraphs with the same component count are included. Because the subgraph component partition refines the original one, equal counts force identical component partitions. There is no additional chordality or labeling assumption.",
+          "reviewer": "site-review-NvYLSo1zSF6Z-ZVa6mukKBUEtPjX01LjkOTryR78cro",
+          "scope": "Part two is explicitly numbered by the original authors. Part one and its alternating positivity restatement concern a single graph. Corollary 6.20 covers perfectly labeled chordal graphs. The real-rootedness and complete graph specialization questions have separate coordinates and separate solutions.",
+          "source_statement": "The complete original statement is Conjecture 6.21 part two, pages 49–50 of arXiv:2608.08692v1. It asks for elementary positivity of the sign-normalized Möbius symmetric difference for every spanning subgraph preserving the component count."
+        },
+        "dependencies": "Correspondence relies on the finite-graph cut criterion, the paper’s pages 28–32 definitions, Propositions 5.2 and 5.3, the page 32 specialization formula, and the integral elementary basis of symmetric functions. Mathlib supplies the Lean finite structures. Pinned elaboration is delegated to the service and topic CI.",
+        "domains": "Finite undirected graphs on a relabeled vertex set, nonnegative integral color weights, integer incidence values and nonnegative elementary coefficients. All positive finite color specializations preserve the infinite-variable mathematical domain.",
+        "evidence": {
+          "audit_sha256": "7550e6b6ea83be27d43b2a9b65cbe18d303e66e05e069444b00948d589656d2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9558a0abe30f813fd5cadc18d7e177c93fe3a48e25932ebb2a7982a1e2c11c98"
+        },
+        "nonvacuity": "Every graph has a canonical component map and a singleton weighted partition. For every positive color count the finite valid poset has a bottom and uniquely determined integer incidence Möbius values. The elementary expansion imposes the full positivity condition.",
+        "preparer": "site-publication-47e598603b94cd32fe6169db939bbe977294cf3f",
+        "reviewer": "site-review-NvYLSo1zSF6Z-ZVa6mukKBUEtPjX01LjkOTryR78cro",
+        "source_sha256": "e4e9b40d14d1783095821931b5119543c510b3c3f7e4d193cf8c61a628d02777",
+        "target_digest": "61dd867e79951d8ae829d371a32cbc42cb0d31f7013357de6d81231cc886e774"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "47e598603b94cd32fe6169db939bbe977294cf3f",
         "sha256": "e4e9b40d14d1783095821931b5119543c510b3c3f7e4d193cf8c61a628d02777"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "61dd867e79951d8ae829d371a32cbc42cb0d31f7013357de6d81231cc886e774"
     }
   }
