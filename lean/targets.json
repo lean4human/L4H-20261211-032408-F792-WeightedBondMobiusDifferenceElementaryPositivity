@@ -32,11 +32,11 @@
         "locator": "Conjecture 6.21, part (2), arXiv:2608.08692v1, pages 49–50.",
         "path": "README.md",
         "prior_credit": "González D’León and Wachs formulated the conjecture and proved the comparison for perfectly labeled chordal graphs in Corollary 6.20. The unrestricted comparison is posed as a conjecture in the fixed source.",
-        "revision": "9e70456d07c2d0693c070dc2051d22a961f374eb",
-        "sha256": "20b1b2b6532881b2340bc089bf8189af463fc06537e6496a7899d285bea3ba81"
+        "revision": "f82e635302dcc3e93bfb38ff9a858696d4302668",
+        "sha256": "e55e3c534109a3d41bcea52340441889a8b79f6150989f8109348c8b27114961"
       },
       "state": "preparing",
-      "target_digest": "5eaea8e1088a0b8dba6e90eef7295401f5f43ec2442524e166361896bf0fecaa"
+      "target_digest": "1080894f7d140cb6755ce3b51ec9e93bf0e10f9c67a2459fc002bd58170ee180"
     }
   }
 }
