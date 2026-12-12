@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifiers allow disconnected graphs, equal graphs, isolated vertices and the empty graph with trivial comparison.",
+      "clause": "graph_scope",
+      "conclusion": "These hypotheses give exactly the pairs admitted in Conjecture 6.21 part two. The connected components of H refine those of G and equal counts force identical component partitions.",
+      "definitions": "Fin n permits relabeling any finite vertex set. SimpleGraph records the undirected adjacency that determines induced-block connectivity.",
+      "dependencies": "Finite graph, adjacency and finset notions come from Mathlib. Relabeling preserves the original weighted-bond invariant.",
+      "hypotheses": "The adjacency implication expresses a spanning subgraph. Equal representative counts express equal numbers of connected components.",
+      "nonvacuity": "Assign each vertex the least element of its connected component. Both graphs admit these maps. A triangle and its spanning path meet the graph hypotheses.",
+      "quantifiers": "Every natural vertex count and every graph pair on that finite vertex set are universally quantified, followed by their component maps.",
+      "scope_and_credit": "The original statement is Conjecture 6.21(2), pages 49–50, posed by González D’León and Wachs. Chordality and perfect labeling are absent from its hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton blocks satisfy the cut condition vacuously. Empty fibers at nonrepresentatives are excluded from the actual block collection.",
+      "clause": "bond_partitions",
+      "conclusion": "The bondPartition predicate encodes the connected-block partitions of Sections 1 and 5.1. The components predicate identifies the full component partition.",
+      "definitions": "An idempotent map whose representative is at most every member labels each fiber by its unique least vertex. Fibers at fixed points are exactly the blocks.",
+      "dependencies": "The finite undirected connectivity cut criterion and fixed point condition establish the mathematical equivalence of this encoding.",
+      "hypotheses": "The cut condition on the induced subgraph expresses connectedness. For component maps, every edge must have both endpoints in the same block.",
+      "nonvacuity": "Every set partition has a unique least-representative map and singleton blocks always give a valid bond partition.",
+      "quantifiers": "For every candidate block, all nonempty proper subsets are checked for an edge across the cut.",
+      "scope_and_credit": "The bond lattice is defined on pages 8–9 and the induced weighted bond subposet on page 30 of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton blocks carry zero weight. With one color a block carries the unique coordinate equal to its cardinality minus one.",
+      "clause": "weights",
+      "conclusion": "The finite bound on coordinates includes every legal weight of the specified total and gives a unique representation without extraneous unused-label weights.",
+      "definitions": "The sum of the coordinates in each representative fiber is the block cardinality minus one, exactly a weak composition of that integer.",
+      "dependencies": "Each genuine weight coordinate is at most the number of vertices minus one. Fin of the number of vertices plus one covers all such integers.",
+      "hypotheses": "Validity includes the bond partition predicate. At unused labels the empty fiber forces the sum to zero by natural subtraction, hence all weights are zero.",
+      "nonvacuity": "The singleton partition has zero weights and is always valid. For any nonempty representative block, a composition of its required total exists in every positive color count.",
+      "quantifiers": "For each positive finite color count, a weight vector is assigned to every representative label and color coordinate.",
+      "scope_and_credit": "Pages 28–29 specify weak compositions including finite-support infinite weights. The finite specialization of Section 5.2 handles the infinite-color version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal underlying partitions the same block totals force equality of weights whenever coordinatewise domination holds.",
+      "clause": "order",
+      "conclusion": "The predicate matches the order of Section 5.1, where every upper-block coordinate dominates the sum of the contained lower-block coordinates.",
+      "definitions": "The equality involving the representative maps locates each lower block inside one upper block. Filtering lower representatives collects exactly the lower blocks contained there.",
+      "dependencies": "Composition of representative maps gives transitivity of partition refinement. Summing the coordinate inequalities over intermediate blocks gives transitivity of the weight order.",
+      "hypotheses": "The incidence summation uses only valid partition endpoints. The inequality has the lower-block sum on the left and upper-block weight on the right.",
+      "nonvacuity": "Every valid element refines itself, and the zero-weight singleton partition refines every valid element.",
+      "quantifiers": "For every pair of valid weighted partitions, refinement checks every vertex, upper block label and color coordinate.",
+      "scope_and_credit": "The weight inequality is exactly the definition on page 29, text lines 1319–1326, of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom interval has one element. Values at invalid encodings enter neither the recurrence nor the polynomial.",
+      "clause": "mobius_recurrence",
+      "conclusion": "The sum equals one at bottom and zero elsewhere. Integer recurrence values on the valid finite poset are uniquely determined by this identity.",
+      "definitions": "The bottom is the identity map with zero weight. The included upper endpoint makes the sum the standard incidence Möbius recurrence.",
+      "dependencies": "Finite sums over integers and induction over strict lower intervals justify the recurrence as the incidence Möbius definition.",
+      "hypotheses": "The validity and refinement filters restrict the sum to precisely the lower interval in the finite-color weighted bond poset.",
+      "nonvacuity": "Finite-poset recursion gives existence and uniqueness on valid partitions independently of the conjecture, so the witness cannot bypass the desired property.",
+      "quantifiers": "For every valid upper weighted partition the sum ranges over all valid lower partitions in its lower interval.",
+      "scope_and_credit": "The authors specify the bottom on page 30 and use bottom-to-maximal incidence values in their page 31 definition of the symmetric function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused labels contribute zero to every exponent. An edgeless graph has one maximal singleton partition and its monomial equals one.",
+      "clause": "maximal_elements_and_polynomial",
+      "conclusion": "Multiplying the incidence value by the monomial of total weights and summing gives precisely the finite-color Möbius polynomial of Section 5.2.",
+      "definitions": "By Proposition 5.2 the maximal elements have connected component blocks with arbitrary admissible weights. The monomial exponents sum those block weights coordinatewise.",
+      "dependencies": "The finite incidence recurrence and component decomposition determine the integer polynomial in Mathlib’s multivariate polynomial ring.",
+      "hypotheses": "The filter requires validity and equality with the component map. The coefficient is the integer incidence Möbius value of that weighted partition.",
+      "nonvacuity": "Component partitions exist and can be weighted for any positive color count. Every maximal weighted partition has a valid encoding in the finite sum.",
+      "quantifiers": "The sum ranges over every legally weighted partition whose underlying partition is the chosen canonical component map.",
+      "scope_and_credit": "This is the Möbius symmetric graph invariant on page 31 and its finite specialization on page 32. The full chromatic analog is a different invariant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single-color case is included. Elementary generators of degree larger than the color count vanish and the degree-zero empty product is one.",
+      "clause": "finite_specializations",
+      "conclusion": "Equality of every finite specialization with one common elementary expansion is equivalent to the homogeneous symmetric-function identity, in both directions.",
+      "definitions": "The finite-color polynomials are specializations of the infinite-color invariant where all remaining variables are zero. Padding weights preserves the lower intervals.",
+      "dependencies": "Proposition 5.3 and the explicit page 32 specialization formula justify this representation. Stable homogeneous symmetric functions are determined by their finite specializations.",
+      "hypotheses": "Every surviving monomial has support inside the finite color range. Coordinatewise domination forces all its lower interval weights to vanish outside that range.",
+      "nonvacuity": "One family must work at every positive color count. At a color count at least the degree all partition-indexed elementary products are linearly independent, so vanishing high generators cannot hide coefficients.",
+      "quantifiers": "The existential elementary coefficient family precedes the universal positive color count. The incidence witnesses vary with the color count because their domains vary.",
+      "scope_and_credit": "The construction expresses Conjecture 6.21(2) for the full symmetric function in infinitely many variables, preserving the degree specified on page 31.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero partition is the all-zero multiplicity vector with empty-product value one. Individual coefficients may be zero.",
+      "clause": "elementary_basis",
+      "conclusion": "The elementary generator of degree j sums squarefree products over j-element variable subsets. Products of these generators according to multiplicities give exactly the partition-indexed basis elements.",
+      "definitions": "The vector records the multiplicity of each positive part size, with the sum of size times multiplicity equal to that degree.",
+      "dependencies": "The usual integral symmetric function basis and the finite squarefree subset formula justify the polynomial expressions and their nonnegative integer coefficients.",
+      "hypotheses": "Coefficients are natural numbers. Every part size and multiplicity is below or equal to the vertex count because the degree is at most that count.",
+      "nonvacuity": "Every integer partition is uniquely represented by its part multiplicities. Integral elementary coefficients follow from the elementary basis over the integers.",
+      "quantifiers": "For each admissible graph pair the elementary coefficient family is indexed by all integer partitions of their common homogeneous degree.",
+      "scope_and_credit": "The definition of elementary positivity is in the introduction on page seven. Section Five specifies the common homogeneous degree for disconnected as well as connected graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the pair is equal, all coefficients can be zero. For empty or edgeless graphs the common degree is zero and the invariant difference is zero.",
+      "clause": "signed_conclusion",
+      "conclusion": "The sign is negative one raised to the shared degree and multiplies the invariant of G minus that of H. The right side is a nonnegative elementary expansion.",
+      "definitions": "The two polynomials use their respective incidence values and component partitions. Their shared degree is the vertex count minus the common component count.",
+      "dependencies": "The integer constant constructor on the right is explicitly typed in the same multivariate integer polynomial ring as the left. This fixes the type of multiplication while preserving the coefficient, sign, and order of subtraction.",
+      "hypotheses": "The recurrence conjuncts require the actual Möbius values for both posets. The graph and component conditions establish the required shared degree.",
+      "nonvacuity": "The recurrence functions always exist on the finite valid posets and are unique there. The equality imposes a substantive nonnegative coefficient condition.",
+      "quantifiers": "All admissible pairs must have one elementary coefficient family valid for every positive finite number of colors.",
+      "scope_and_credit": "Conjecture 6.21(2) is explicitly posed by González D’León and Wachs on pages 49–50. The restricted chordal comparison in Corollary 6.20 is background evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4cddfbcf1961007895525af7255124cfb1c2c52f330fc13a1fb55de6a12bd9f9",
+  "repository": "lean4human/L4H-20261211-032408-F792-WeightedBondMobiusDifferenceElementaryPositivity",
+  "reviewer_operation": "site-review-7oBprtk7yYDo8wJ6oe1S5RuKVCe6VAvnSh5x4V2XidY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 6.21 part two on pages 49 and 50 asks for the signed elementary-positive difference for every finite graph and every spanning subgraph with the same component count. Sections 5.1 and 5.2 specify the connected-block partitions, weights, refinement, incidence values, and degree. Proposition 5.3 and the explicit page 32 formula identify every finite-variable truncation. One family of nonnegative integral elementary coefficients across all truncations expresses the complete infinite-variable statement. Part one asks for single-graph positivity. Corollary 6.20 treats perfectly labeled chordal graphs. The replacement types the integer coefficient in the final multiplication.",
+  "source_digest": "20b1b2b6532881b2340bc089bf8189af463fc06537e6496a7899d285bea3ba81",
+  "target_id": "proposition"
+}
