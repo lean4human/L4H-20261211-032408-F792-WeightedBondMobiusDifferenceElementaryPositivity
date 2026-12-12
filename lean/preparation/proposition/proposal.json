@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite graph with $n$ vertices and $k$ connected components. For every subgraph $H$ of $G$ with the same $n$ vertices and the same $k$ connected components, prove or disprove that the signed difference of their Möbius symmetric functions",
+      "id": "graph_scope",
+      "lean_fragment": "∀ (n : ℕ) (G H : SimpleGraph (Fin n)),\n      (∀ u v, H.Adj u v → G.Adj u v) →\n      let connectedBlock (A : SimpleGraph (Fin n)) (S : Finset (Fin n)) : Prop :=\n        S.Nonempty ∧\n          ∀ T : Finset (Fin n), T ⊆ S → T.Nonempty → T ≠ S →\n            ∃ u ∈ T, ∃ v ∈ S, v ∉ T ∧ A.Adj u v\n      let block (p : Fin n → Fin n) (b : Fin n) : Finset (Fin n) :=\n        Finset.univ.filter (fun v => p v = b)\n      let reps (p : Fin n → Fin n) : Finset (Fin n) :=\n        Finset.univ.filter (fun b => p b = b)\n      let bondPartition (A : SimpleGraph (Fin n)) (p : Fin n → Fin n) : Prop :=\n        (∀ v, p (p v) = p v ∧ p v ≤ v) ∧\n          (∀ b, p b = b → connectedBlock A (block p b))\n      let components (A : SimpleGraph (Fin n)) (p : Fin n → Fin n) : Prop :=\n        bondPartition A p ∧ ∀ u v, A.Adj u v → p u = p v\n      ∀ (pG pH : Fin n → Fin n),\n        components G pG →\n        components H pH →\n        (reps pG).card = (reps pH).card →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite graph $A=(V,E)$, the bond lattice consists of the set partitions of $V$ whose blocks induce connected subgraphs.",
+      "id": "bond_partitions",
+      "lean_fragment": "let connectedBlock (A : SimpleGraph (Fin n)) (S : Finset (Fin n)) : Prop :=\n        S.Nonempty ∧\n          ∀ T : Finset (Fin n), T ⊆ S → T.Nonempty → T ≠ S →\n            ∃ u ∈ T, ∃ v ∈ S, v ∉ T ∧ A.Adj u v\n      let block (p : Fin n → Fin n) (b : Fin n) : Finset (Fin n) :=\n        Finset.univ.filter (fun v => p v = b)\n      let reps (p : Fin n → Fin n) : Finset (Fin n) :=\n        Finset.univ.filter (fun b => p b = b)\n      let bondPartition (A : SimpleGraph (Fin n)) (p : Fin n → Fin n) : Prop :=\n        (∀ v, p (p v) = p v ∧ p v ≤ v) ∧\n          (∀ b, p b = b → connectedBlock A (block p b))\n      let components (A : SimpleGraph (Fin n)) (p : Fin n → Fin n) : Prop :=\n        bondPartition A p ∧ ∀ u v, A.Adj u v → p u = p v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\in\\mathbb{Z}_{>0}\\cup\\{\\infty\\}$, an element of the r-weighted bond poset $\\Pi_A^r$ is such a partition with a weight $\\nu_B$ on each block $B$. The weight is a weak r-composition of $|B|-1$, with finite support in the infinite-color case.",
+      "id": "weights",
+      "lean_fragment": "let W := (Fin n → Fin n) × (Fin n → Fin r → Fin (n + 1))\n            let valid (A : SimpleGraph (Fin n)) (q : W) : Prop :=\n              bondPartition A q.1 ∧\n                ∀ b, (Finset.univ : Finset (Fin r)).sum\n                  (fun c => (q.2 b c).val) = (block q.1 b).card - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Order weighted partitions by refinement of the underlying partitions together with the coordinatewise weight condition. An upper block $B$ has weight at least the sum of the weights of the lower blocks contained in $B$,\n\n$$\\nu_B\\geq \\sum_{C\\subseteq B}\\mu_C,$$\n\nwhere the sum is over lower partition blocks $C$.",
+      "id": "order",
+      "lean_fragment": "let refines (q t : W) : Prop :=\n              (∀ v, t.1 (q.1 v) = t.1 v) ∧\n                ∀ b c,\n                  ((reps q.1).filter (fun j => t.1 j = b)).sum\n                    (fun j => (q.2 j c).val) ≤ (t.2 b c).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The incidence Möbius value on the lower interval is determined by\n\n$$\\sum_{\\hat{0}\\leq\\sigma\\leq\\pi}\\mu_{\\Pi_A^r}(\\hat{0},\\sigma)=\\begin{cases}1&\\pi=\\hat{0},\\\\0&\\pi\\ne\\hat{0}.\\end{cases}$$",
+      "id": "mobius_recurrence",
+      "lean_fragment": "let bottom : W := (fun v => v, fun _ _ => 0)\n            let mobiusValues (A : SimpleGraph (Fin n)) (mu : W → ℤ) : Prop :=\n              ∀ t : W, valid A t →\n                ((Finset.univ : Finset W).filter\n                  (fun q => valid A q ∧ refines q t)).sum mu =\n                    if t = bottom then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximal elements have underlying blocks equal to the connected components of $A$. If $w(\\pi)=\\sum_{B\\in\\pi}\\nu_B$, define\n\n$$M_A(\\mathbf{x})=\\sum_{\\pi\\in\\operatorname{Max}(\\Pi_A^\\infty)}\\mu_{\\Pi_A^\\infty}(\\hat{0},\\pi)\\,\\mathbf{x}^{w(\\pi)},\\qquad \\mathbf{x}^{w}=\\prod_{i\\geq 1}x_i^{w(i)}.$$",
+      "id": "maximal_elements_and_polynomial",
+      "lean_fragment": "let mobiusPolynomial (A : SimpleGraph (Fin n)) (p : Fin n → Fin n)\n                (mu : W → ℤ) : MvPolynomial (Fin r) ℤ :=\n              ((Finset.univ : Finset W).filter (fun q => valid A q ∧ q.1 = p)).sum\n                (fun q =>\n                  MvPolynomial.C (mu q) *\n                    (Finset.univ : Finset (Fin r)).prod (fun c =>\n                      (MvPolynomial.X c : MvPolynomial (Fin r) ℤ) ^\n                        ((Finset.univ : Finset (Fin n)).sum\n                          (fun b => (q.2 b c).val))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $r$, padding weights with zeros preserves lower intervals. Thus\n\n$$M_A(x_1,\\ldots,x_r,0,\\ldots)=\\sum_{\\pi\\in\\operatorname{Max}(\\Pi_A^r)}\\mu_{\\Pi_A^r}(\\hat{0},\\pi)\\prod_{i=1}^r x_i^{w(\\pi)(i)}.$$\n\nThe degree of this homogeneous symmetric function is the number of vertices minus the number of connected components. Elementary positivity requires nonnegative coefficients in the elementary basis, with zero permitted. The coefficient family in the displayed elementary expansion is independent of the finite number of colors. For degree zero the empty partition gives the unit basis element.",
+      "id": "finite_specializations",
+      "lean_fragment": "∃ a : (Fin n → Fin (n + 1)) → ℕ,\n          ∀ r : ℕ, 0 < r →\n            let W := (Fin n → Fin n) × (Fin n → Fin r → Fin (n + 1))\n            let valid (A : SimpleGraph (Fin n)) (q : W) : Prop :=\n              bondPartition A q.1 ∧\n                ∀ b, (Finset.univ : Finset (Fin r)).sum\n                  (fun c => (q.2 b c).val) = (block q.1 b).card - 1\n            let refines (q t : W) : Prop :=\n              (∀ v, t.1 (q.1 v) = t.1 v) ∧\n                ∀ b c,\n                  ((reps q.1).filter (fun j => t.1 j = b)).sum\n                    (fun j => (q.2 j c).val) ≤ (t.2 b c).val\n            let bottom : W := (fun v => v, fun _ _ => 0)\n            let mobiusValues (A : SimpleGraph (Fin n)) (mu : W → ℤ) : Prop :=\n              ∀ t : W, valid A t →\n                ((Finset.univ : Finset W).filter\n                  (fun q => valid A q ∧ refines q t)).sum mu =\n                    if t = bottom then 1 else 0\n            let mobiusPolynomial (A : SimpleGraph (Fin n)) (p : Fin n → Fin n)\n                (mu : W → ℤ) : MvPolynomial (Fin r) ℤ :=\n              ((Finset.univ : Finset W).filter (fun q => valid A q ∧ q.1 = p)).sum\n                (fun q =>\n                  MvPolynomial.C (mu q) *\n                    (Finset.univ : Finset (Fin r)).prod (fun c =>\n                      (MvPolynomial.X c : MvPolynomial (Fin r) ℤ) ^\n                        ((Finset.univ : Finset (Fin n)).sum\n                          (fun b => (q.2 b c).val))))\n            let elementary (j : ℕ) : MvPolynomial (Fin r) ℤ :=\n              ((Finset.univ : Finset (Fin r)).powerset.filter (fun S => S.card = j)).sum\n                (fun S => S.prod (fun c => (MvPolynomial.X c : MvPolynomial (Fin r) ℤ)))\n            ∃ (muG muH : W → ℤ),\n              mobiusValues G muG ∧ mobiusValues H muH ∧\n                (-1 : MvPolynomial (Fin r) ℤ) ^ d *\n                    (mobiusPolynomial G pG muG - mobiusPolynomial H pH muH) =\n                  indices.sum (fun m =>\n                    (MvPolynomial.C (a m : ℤ) : MvPolynomial (Fin r) ℤ) *\n                      (Finset.univ : Finset (Fin n)).prod\n                        (fun i => elementary (i.val + 1) ^ (m i).val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, putting $d=n-k$, are there nonnegative integers $a_\\lambda$ for all integer partitions $\\lambda\\vdash d$ such that\n\n$$(-1)^d(M_G(\\mathbf{x})-M_H(\\mathbf{x}))=\\sum_{\\lambda\\vdash d} a_\\lambda e_\\lambda(\\mathbf{x})?$$\n\nHere $e_\\lambda=\\prod_{j=1}^{\\ell(\\lambda)}e_{\\lambda_j}$, where $e_j$ is the elementary symmetric function of degree $j$.",
+      "id": "elementary_basis",
+      "lean_fragment": "let d := n - (reps pG).card\n        let indices : Finset (Fin n → Fin (n + 1)) :=\n          Finset.univ.filter (fun m =>\n            (Finset.univ : Finset (Fin n)).sum\n              (fun i => (i.val + 1) * (m i).val) = d)\n        ∃ a : (Fin n → Fin (n + 1)) → ℕ,\n          ∀ r : ℕ, 0 < r →\n            let W := (Fin n → Fin n) × (Fin n → Fin r → Fin (n + 1))\n            let valid (A : SimpleGraph (Fin n)) (q : W) : Prop :=\n              bondPartition A q.1 ∧\n                ∀ b, (Finset.univ : Finset (Fin r)).sum\n                  (fun c => (q.2 b c).val) = (block q.1 b).card - 1\n            let refines (q t : W) : Prop :=\n              (∀ v, t.1 (q.1 v) = t.1 v) ∧\n                ∀ b c,\n                  ((reps q.1).filter (fun j => t.1 j = b)).sum\n                    (fun j => (q.2 j c).val) ≤ (t.2 b c).val\n            let bottom : W := (fun v => v, fun _ _ => 0)\n            let mobiusValues (A : SimpleGraph (Fin n)) (mu : W → ℤ) : Prop :=\n              ∀ t : W, valid A t →\n                ((Finset.univ : Finset W).filter\n                  (fun q => valid A q ∧ refines q t)).sum mu =\n                    if t = bottom then 1 else 0\n            let mobiusPolynomial (A : SimpleGraph (Fin n)) (p : Fin n → Fin n)\n                (mu : W → ℤ) : MvPolynomial (Fin r) ℤ :=\n              ((Finset.univ : Finset W).filter (fun q => valid A q ∧ q.1 = p)).sum\n                (fun q =>\n                  MvPolynomial.C (mu q) *\n                    (Finset.univ : Finset (Fin r)).prod (fun c =>\n                      (MvPolynomial.X c : MvPolynomial (Fin r) ℤ) ^\n                        ((Finset.univ : Finset (Fin n)).sum\n                          (fun b => (q.2 b c).val))))\n            let elementary (j : ℕ) : MvPolynomial (Fin r) ℤ :=\n              ((Finset.univ : Finset (Fin r)).powerset.filter (fun S => S.card = j)).sum\n                (fun S => S.prod (fun c => (MvPolynomial.X c : MvPolynomial (Fin r) ℤ)))\n            ∃ (muG muH : W → ℤ),\n              mobiusValues G muG ∧ mobiusValues H muH ∧\n                (-1 : MvPolynomial (Fin r) ℤ) ^ d *\n                    (mobiusPolynomial G pG muG - mobiusPolynomial H pH muH) =\n                  indices.sum (fun m =>\n                    (MvPolynomial.C (a m : ℤ) : MvPolynomial (Fin r) ℤ) *\n                      (Finset.univ : Finset (Fin n)).prod\n                        (fun i => elementary (i.val + 1) ^ (m i).val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every subgraph $H$ of $G$ with the same $n$ vertices and the same $k$ connected components, prove or disprove that the signed difference of their Möbius symmetric functions\n\n$$(-1)^{n-k}(M_G(\\mathbf{x})-M_H(\\mathbf{x}))$$\n\nis elementary-positive (e-positive).",
+      "id": "signed_conclusion",
+      "lean_fragment": "∃ (muG muH : W → ℤ),\n              mobiusValues G muG ∧ mobiusValues H muH ∧\n                (-1 : MvPolynomial (Fin r) ℤ) ^ d *\n                    (mobiusPolynomial G pG muG - mobiusPolynomial H pH muH) =\n                  indices.sum (fun m =>\n                    (MvPolynomial.C (a m : ℤ) : MvPolynomial (Fin r) ℤ) *\n                      (Finset.univ : Finset (Fin n)).prod\n                        (fun i => elementary (i.val + 1) ^ (m i).val))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e70456d07c2d0693c070dc2051d22a961f374eb",
+  "reading": {
+    "en": {
+      "contribution": "The target states the comparison for all spanning subgraphs with the same number of components. One family of nonnegative integer coefficients serves for every positive finite number of colors and gives the full symmetric function expansion.",
+      "credit": "Rafael S. González D’León and Michelle L. Wachs proposed the second part of Conjecture Six dot Twenty-One on pages forty-nine and fifty of the first arXiv version of Weighted bond posets and a new chromatic symmetric function. Their preceding corollary proves the comparison for perfectly labeled chordal graphs.",
+      "motivation": "For chordal graphs the authors establish elementary positivity of the signed Möbius symmetric function. They ask whether adding edges within connected components weakly increases every elementary coefficient for arbitrary finite graphs.",
+      "statement": "Let $G$ be a finite graph with $n$ vertices and $k$ connected components. For every subgraph $H$ of $G$ with the same $n$ vertices and the same $k$ connected components, prove or disprove that the signed difference of their Möbius symmetric functions\n\n$$(-1)^{n-k}(M_G(\\mathbf{x})-M_H(\\mathbf{x}))$$\n\nis elementary-positive (e-positive).\n\nEquivalently, putting $d=n-k$, are there nonnegative integers $a_\\lambda$ for all integer partitions $\\lambda\\vdash d$ such that\n\n$$(-1)^d(M_G(\\mathbf{x})-M_H(\\mathbf{x}))=\\sum_{\\lambda\\vdash d} a_\\lambda e_\\lambda(\\mathbf{x})?$$\n\nHere $e_\\lambda=\\prod_{j=1}^{\\ell(\\lambda)}e_{\\lambda_j}$, where $e_j$ is the elementary symmetric function of degree $j$. The graphs may be disconnected. No chordality or common perfect labeling is assumed.",
+      "title": "Elementary positivity of weighted bond Möbius differences (González D’León–Wachs Conjecture 6.21(2))"
+    },
+    "zh": {
+      "contribution": "目标涵盖所有与原图有相同连通分量数的生成子图。所有正的有限色数共用一族非负整数系数，由此表达无穷变量下完整的初等基展开。",
+      "credit": "拉斐尔·冈萨雷斯·德莱昂和米歇尔·瓦克斯在《带权键偏序集与一种新的色对称函数》的第一版预印本第四十九至五十页提出了这项猜想。紧接猜想之前的推论由两位作者证明，覆盖完美标号弦图。",
+      "motivation": "作者证明了弦图的符号修正莫比乌斯对称函数具有初等正性。本题询问，对任意有限图在原有连通分量内添加边时，初等基展开的每一项系数是否都不减。",
+      "statement": "设 $G$ 为有 $n$ 个顶点、$k$ 个连通分量的有限图。对 $G$ 的每一个具有相同 $n$ 个顶点和相同 $k$ 个连通分量的子图 $H$，证明或否证其莫比乌斯对称函数的符号修正差\n\n$$(-1)^{n-k}(M_G(\\mathbf{x})-M_H(\\mathbf{x}))$$\n\n为初等正（e-正）。\n\n等价地，令 $d=n-k$，是否存在以 $d$ 的整数分拆 $\\lambda\\vdash d$ 为下标的非负整数 $a_\\lambda$，满足下列等式？\n\n$$(-1)^d(M_G(\\mathbf{x})-M_H(\\mathbf{x}))=\\sum_{\\lambda\\vdash d} a_\\lambda e_\\lambda(\\mathbf{x})$$\n\n其中 $e_\\lambda=\\prod_{j=1}^{\\ell(\\lambda)}e_{\\lambda_j}$，$e_j$ 为 $j$ 次初等对称函数。图允许不连通，且不要求为弦图或具有共同完美标号。",
+      "title": "带权键莫比乌斯对称函数之差的初等正性（González D’León–Wachs 猜想 6.21(2)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-032408-F792-WeightedBondMobiusDifferenceElementaryPositivity",
+  "review_scope": {
+    "boundary_cases": "Disconnected graphs, isolated vertices, equality of two graphs and degree zero are included. In the degree-zero case the unit elementary basis element corresponds to the empty integer partition. Elementary functions above the finite color count specialize to zero.",
+    "correspondence": {
+      "conclusion": "The supergraph invariant minus the subgraph invariant, multiplied by the sign determined by their common degree, must admit an elementary expansion with nonnegative integer coefficients.",
+      "correspondence": "Proposition 5.3 and the specialization formula on page 32 identify the finite polynomial with the corresponding infinite-variable specialization. A single common elementary coefficient family for all positive color counts is equivalent to the full homogeneous symmetric-function identity.",
+      "definitions": "The target encodes connected-block partitions with least-vertex representatives, weak-composition weights, weight-domination refinement, the incidence Möbius recurrence, the maximal-element monomial sum and elementary products indexed by integer partition multiplicities.",
+      "hypotheses": "All finite graphs and their spanning subgraphs with the same component count are included. Because the subgraph component partition refines the original one, equal counts force identical component partitions. There is no additional chordality or labeling assumption.",
+      "reviewer": "site-review-7oBprtk7yYDo8wJ6oe1S5RuKVCe6VAvnSh5x4V2XidY",
+      "scope": "Part two is explicitly numbered by the original authors. Part one and its alternating positivity restatement concern a single graph. Corollary 6.20 covers perfectly labeled chordal graphs. The real-rootedness and complete graph specialization questions have separate coordinates and separate solutions.",
+      "source_statement": "The complete original statement is Conjecture 6.21 part two, pages 49–50 of arXiv:2608.08692v1. It asks for elementary positivity of the sign-normalized Möbius symmetric difference for every spanning subgraph preserving the component count."
+    },
+    "dependencies": "Correspondence relies on the finite-graph cut criterion, the paper’s pages 28–32 definitions, Propositions 5.2 and 5.3, the page 32 specialization formula, and the integral elementary basis of symmetric functions. Mathlib supplies the Lean finite structures. Pinned elaboration is delegated to the service and topic CI.",
+    "domains": "Finite undirected graphs on a relabeled vertex set, nonnegative integral color weights, integer incidence values and nonnegative elementary coefficients. All positive finite color specializations preserve the infinite-variable mathematical domain.",
+    "nonvacuity": "Every graph has a canonical component map and a singleton weighted partition. For every positive color count the finite valid poset has a bottom and uniquely determined integer incidence Möbius values. The elementary expansion imposes the full positivity condition.",
+    "preparer": "site-publication-9e70456d07c2d0693c070dc2051d22a961f374eb",
+    "reviewer": "site-review-7oBprtk7yYDo8wJ6oe1S5RuKVCe6VAvnSh5x4V2XidY",
+    "source_sha256": "20b1b2b6532881b2340bc089bf8189af463fc06537e6496a7899d285bea3ba81",
+    "target_digest": "5eaea8e1088a0b8dba6e90eef7295401f5f43ec2442524e166361896bf0fecaa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafael S. González D’León",
+      "Michelle L. Wachs"
+    ],
+    "locator": "Conjecture 6.21, part (2), arXiv:2608.08692v1, pages 49–50.",
+    "path": "README.md",
+    "prior_credit": "González D’León and Wachs formulated the conjecture and proved the comparison for perfectly labeled chordal graphs in Corollary 6.20. The unrestricted comparison is posed as a conjecture in the fixed source.",
+    "revision": "9e70456d07c2d0693c070dc2051d22a961f374eb",
+    "sha256": "20b1b2b6532881b2340bc089bf8189af463fc06537e6496a7899d285bea3ba81"
+  },
+  "source_digest": "20b1b2b6532881b2340bc089bf8189af463fc06537e6496a7899d285bea3ba81",
+  "sources": {
+    "README.md": {
+      "sha256": "20b1b2b6532881b2340bc089bf8189af463fc06537e6496a7899d285bea3ba81"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (G H : SimpleGraph (Fin n)),\n      (∀ u v, H.Adj u v → G.Adj u v) →\n      let connectedBlock (A : SimpleGraph (Fin n)) (S : Finset (Fin n)) : Prop :=\n        S.Nonempty ∧\n          ∀ T : Finset (Fin n), T ⊆ S → T.Nonempty → T ≠ S →\n            ∃ u ∈ T, ∃ v ∈ S, v ∉ T ∧ A.Adj u v\n      let block (p : Fin n → Fin n) (b : Fin n) : Finset (Fin n) :=\n        Finset.univ.filter (fun v => p v = b)\n      let reps (p : Fin n → Fin n) : Finset (Fin n) :=\n        Finset.univ.filter (fun b => p b = b)\n      let bondPartition (A : SimpleGraph (Fin n)) (p : Fin n → Fin n) : Prop :=\n        (∀ v, p (p v) = p v ∧ p v ≤ v) ∧\n          (∀ b, p b = b → connectedBlock A (block p b))\n      let components (A : SimpleGraph (Fin n)) (p : Fin n → Fin n) : Prop :=\n        bondPartition A p ∧ ∀ u v, A.Adj u v → p u = p v\n      ∀ (pG pH : Fin n → Fin n),\n        components G pG →\n        components H pH →\n        (reps pG).card = (reps pH).card →\n        let d := n - (reps pG).card\n        let indices : Finset (Fin n → Fin (n + 1)) :=\n          Finset.univ.filter (fun m =>\n            (Finset.univ : Finset (Fin n)).sum\n              (fun i => (i.val + 1) * (m i).val) = d)\n        ∃ a : (Fin n → Fin (n + 1)) → ℕ,\n          ∀ r : ℕ, 0 < r →\n            let W := (Fin n → Fin n) × (Fin n → Fin r → Fin (n + 1))\n            let valid (A : SimpleGraph (Fin n)) (q : W) : Prop :=\n              bondPartition A q.1 ∧\n                ∀ b, (Finset.univ : Finset (Fin r)).sum\n                  (fun c => (q.2 b c).val) = (block q.1 b).card - 1\n            let refines (q t : W) : Prop :=\n              (∀ v, t.1 (q.1 v) = t.1 v) ∧\n                ∀ b c,\n                  ((reps q.1).filter (fun j => t.1 j = b)).sum\n                    (fun j => (q.2 j c).val) ≤ (t.2 b c).val\n            let bottom : W := (fun v => v, fun _ _ => 0)\n            let mobiusValues (A : SimpleGraph (Fin n)) (mu : W → ℤ) : Prop :=\n              ∀ t : W, valid A t →\n                ((Finset.univ : Finset W).filter\n                  (fun q => valid A q ∧ refines q t)).sum mu =\n                    if t = bottom then 1 else 0\n            let mobiusPolynomial (A : SimpleGraph (Fin n)) (p : Fin n → Fin n)\n                (mu : W → ℤ) : MvPolynomial (Fin r) ℤ :=\n              ((Finset.univ : Finset W).filter (fun q => valid A q ∧ q.1 = p)).sum\n                (fun q =>\n                  MvPolynomial.C (mu q) *\n                    (Finset.univ : Finset (Fin r)).prod (fun c =>\n                      (MvPolynomial.X c : MvPolynomial (Fin r) ℤ) ^\n                        ((Finset.univ : Finset (Fin n)).sum\n                          (fun b => (q.2 b c).val))))\n            let elementary (j : ℕ) : MvPolynomial (Fin r) ℤ :=\n              ((Finset.univ : Finset (Fin r)).powerset.filter (fun S => S.card = j)).sum\n                (fun S => S.prod (fun c => (MvPolynomial.X c : MvPolynomial (Fin r) ℤ)))\n            ∃ (muG muH : W → ℤ),\n              mobiusValues G muG ∧ mobiusValues H muH ∧\n                (-1 : MvPolynomial (Fin r) ℤ) ^ d *\n                    (mobiusPolynomial G pG muG - mobiusPolynomial H pH muH) =\n                  indices.sum (fun m =>\n                    (MvPolynomial.C (a m : ℤ) : MvPolynomial (Fin r) ℤ) *\n                      (Finset.univ : Finset (Fin n)).prod\n                        (fun i => elementary (i.val + 1) ^ (m i).val))\n",
+    "state": "preparing",
+    "target_digest": "5eaea8e1088a0b8dba6e90eef7295401f5f43ec2442524e166361896bf0fecaa"
+  },
+  "target_id": "proposition"
+}
