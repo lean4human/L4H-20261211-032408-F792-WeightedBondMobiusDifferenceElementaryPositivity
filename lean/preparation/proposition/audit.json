@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The premises allow disconnected graphs, isolated vertices and equality of the two graphs.",
+      "clause": "graph_scope",
+      "conclusion": "The premises select exactly the spanning subgraphs with the same component count used in the signed difference.",
+      "definitions": "Each component fiber is connected, and every edge stays inside a fiber. This characterizes the component partition.",
+      "dependencies": "The subgraph component partition refines the ambient one, and the equal finite block counts force equality of the partitions.",
+      "hypotheses": "The graphs have common vertices. Subgraph adjacency implies ambient adjacency, and the representative sets have equal cardinalities.",
+      "nonvacuity": "Relabel any finite vertex set and choose the least vertex of each component to obtain a unique component map.",
+      "quantifiers": "The statement ranges over every finite vertex count, every pair of simple graphs, and their component maps.",
+      "scope_and_credit": "These graph hypotheses are those of the second part of the original conjecture by González D’León and Wachs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton satisfies the cut condition because it has no nonempty proper subset. Unused indices have empty fibers.",
+      "clause": "bond_partitions",
+      "conclusion": "The finite cut test characterizes induced connectedness, so the maps enumerate the bond lattice.",
+      "definitions": "An idempotent map that sends no vertex to a larger index represents each nonempty fiber by its least vertex.",
+      "dependencies": "The finite undirected connectivity criterion and the representative map identify the Lean fibers with set partition blocks.",
+      "hypotheses": "The cut edge joins the chosen subset to its complement inside the same fiber.",
+      "nonvacuity": "For every connected-block partition, mapping each vertex to the least vertex in its block gives a unique encoding.",
+      "quantifiers": "The cut test ranges over all proper nonempty subsets of each fixed-point fiber.",
+      "scope_and_credit": "The paper defines both posets using blocks that induce connected subgraphs of the given graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a singleton or an unused index every entry is zero. Truncated subtraction sends the empty fiber size to the required zero total.",
+      "clause": "weights",
+      "conclusion": "Valid objects give exactly the required weak compositions on actual blocks and have zero entries elsewhere.",
+      "definitions": "The entries are nonnegative integers and the weight sum at a nonempty fiber is one less than its cardinality.",
+      "dependencies": "Section Five point One defines finite weak compositions and obtains the infinite ones by padding with zeros.",
+      "hypotheses": "A coordinate cannot exceed its block total, which fits inside the bound provided by the size of the vertex type.",
+      "nonvacuity": "With a positive color count one can assign the block total to the first color, so every connected partition admits weights.",
+      "quantifiers": "At every positive finite color count the validity check imposes the required sum at every block index.",
+      "scope_and_credit": "This encodes the original authors’ block weights using natural numbers with a finite bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal underlying partitions comparability forces equal weights, because coordinatewise dominance preserves the equal total only in that case.",
+      "clause": "order",
+      "conclusion": "Upper weights dominate sums of contained lower weights coordinate by coordinate, in the direction of the paper.",
+      "definitions": "The representative filter selects precisely the lower blocks contained in the designated upper block, once per block.",
+      "dependencies": "The vertex condition yields containment of lower fibers, making the coordinate comparison a sum over exactly the required blocks.",
+      "hypotheses": "The recurrence applies the order only to valid partitions, for which all unused block weights vanish.",
+      "nonvacuity": "The condition is reflexive, and the zero-weight singleton partition lies below every valid object.",
+      "quantifiers": "Every lower block must lie in one upper block, and the weight condition is imposed at each upper index and color.",
+      "scope_and_credit": "This is the defining refinement relation for the authors’ weighted partition poset in Section Five point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the one-element interval the value is one. At successive elements the terms strictly below determine the last term.",
+      "clause": "mobius_recurrence",
+      "conclusion": "The sum over the interval is one at bottom and zero at every other upper element, as in incidence Möbius inversion.",
+      "definitions": "The bottom is the all-zero singleton partition, and integer-valued functions supply the incidence values.",
+      "dependencies": "Finite induction over the weighted order with its bottom justifies existence and uniqueness on all relevant values.",
+      "hypotheses": "Only values at valid objects enter the recurrence or any subsequent polynomial sum.",
+      "nonvacuity": "Recursion on the finite valid order supplies unique values there. The function can be extended arbitrarily to invalid inputs.",
+      "quantifiers": "For each valid upper object the incidence sum ranges over the full lower interval including the upper object.",
+      "scope_and_credit": "The recurrence specifies the incidence Möbius function used in Section Five point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused fibers have zero weight and do not change exponents. An edgeless graph contributes the constant one.",
+      "clause": "maximal_elements_and_polynomial",
+      "conclusion": "Each summand is the Möbius value embedded in the integer polynomial ring times its total-weight monomial.",
+      "definitions": "The exponent in each color equals the sum of all block weights in that color.",
+      "dependencies": "The component decomposition describes the maximal objects. The explicit type at line fifty-two places the coefficient in the designated polynomial ring.",
+      "hypotheses": "If an underlying partition has more than one block in a component, two blocks meeting across an edge can merge and take one extra unit of weight.",
+      "nonvacuity": "Every component partition admits weights in a positive number of colors, and each such weighted object is maximal.",
+      "quantifiers": "The sum ranges over valid weights on the graph’s component partition, with each such weighted object taken once.",
+      "scope_and_credit": "The sum matches the finite-variable expression of the authors’ Möbius symmetric function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One color is included, and in degree zero every truncation contains the same constant term and unit elementary product.",
+      "clause": "finite_specializations",
+      "conclusion": "The preserved lower order ensures that the retained maximal elements have the same Möbius coefficients as in the infinite expression.",
+      "definitions": "When an upper weight is padded by zeros, every weight below it is also zero in those added coordinates.",
+      "dependencies": "Proposition Five point Three and the specialization formula on page thirty-two give the finite-variable identity.",
+      "hypotheses": "The truncation retains precisely the monomials supported on the first finitely many colors.",
+      "nonvacuity": "Each monomial has finite support, so some positive finite color count detects its coefficient in the full identity.",
+      "quantifiers": "The coefficient family is chosen once before quantification over positive color counts. The incidence functions are selected within each truncation.",
+      "scope_and_credit": "All positive finite truncations express the authors’ infinite-variable statement with the same coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the all-zero vector yields the unit. A generator above the finite color count specializes to zero.",
+      "clause": "elementary_basis",
+      "conclusion": "The sum is the elementary basis expansion with coefficients constrained to be nonnegative integers.",
+      "definitions": "The elementary generator sums products of distinct variables. In the elementary product the exponent of each generator is its part multiplicity.",
+      "dependencies": "The elementary basis and the degree calculation in Section Five point Two identify the indexed expansion.",
+      "hypotheses": "A partition part and each multiplicity are bounded by the degree and hence by the vertex count.",
+      "nonvacuity": "The integral elementary basis gives integer coordinates for the homogeneous integer symmetric function.",
+      "quantifiers": "The coefficient family is chosen for a graph pair and indexed by multiplicity vectors with the common weighted degree.",
+      "scope_and_credit": "The expansion is the original authors’ elementary positivity condition written using nonnegative coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal graphs give zero difference and the all-zero coefficient family witnesses positivity. The degree-zero case is also included.",
+      "clause": "signed_conclusion",
+      "conclusion": "The ambient polynomial is the minuend and the subgraph polynomial the subtrahend. The signed difference equals the elementary sum.",
+      "definitions": "The exponent of the negative unit is the difference between the vertex count and the number of components of the ambient graph.",
+      "dependencies": "The conclusion combines the maximal-element sum, the finite specialization and the squarefree elementary generators.",
+      "hypotheses": "The subgraph is spanning and its component count is the common one, so both Möbius functions have the same degree.",
+      "nonvacuity": "The two witnesses for the incidence Möbius values are uniquely determined on valid inputs and cannot change the difference.",
+      "quantifiers": "For each graph pair satisfying the premises a single nonnegative coefficient family must work for every positive finite color count.",
+      "scope_and_credit": "The general comparison is the original Conjecture Six point Twenty-One, part two. Corollary Six point Twenty proves the perfectly labeled chordal case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c37fc2c1c02f6c8f4a093e535f688784fe0ce55540033c24ad0a7263562f21fd",
+  "repository": "lean4human/L4H-20261211-032408-F792-WeightedBondMobiusDifferenceElementaryPositivity",
+  "reviewer_operation": "site-review-XD8oftTQZBaOMcd6wCv0_WSdIbcYvHuvmL-IQGiIq5g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full second part of the conjecture is represented. Relabeling and component representatives capture every spanning subgraph with the same component count. The weighted order and recurrence determine the Möbius functions. The common family of nonnegative integer coefficients in all finite truncations gives exactly the full elementary expansion of the signed ambient-minus-subgraph difference.",
+  "source_digest": "e55e3c534109a3d41bcea52340441889a8b79f6150989f8109348c8b27114961",
+  "target_id": "proposition"
+}
