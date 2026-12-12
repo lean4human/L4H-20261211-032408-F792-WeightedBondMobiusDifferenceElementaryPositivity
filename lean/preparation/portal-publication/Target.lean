@@ -62,6 +62,6 @@ def wishpool_target_prop : Prop := by
                 (-1 : MvPolynomial (Fin r) ℤ) ^ d *
                     (mobiusPolynomial G pG muG - mobiusPolynomial H pH muH) =
                   indices.sum (fun m =>
-                    MvPolynomial.C (a m : ℤ) *
+                    (MvPolynomial.C (a m : ℤ) : MvPolynomial (Fin r) ℤ) *
                       (Finset.univ : Finset (Fin n)).prod
                         (fun i => elementary (i.val + 1) ^ (m i).val))

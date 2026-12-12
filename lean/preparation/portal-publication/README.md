@@ -47,3 +47,27 @@ The portal freezes the statement below and registers the exact [Lean target](../
     $$M_A(x_1,\ldots,x_r,0,\ldots)=\sum_{\pi\in\operatorname{Max}(\Pi_A^r)}\mu_{\Pi_A^r}(\hat{0},\pi)\prod_{i=1}^r x_i^{w(\pi)(i)}.$$
     
     The degree of this homogeneous symmetric function is the number of vertices minus the number of connected components. Elementary positivity requires nonnegative coefficients in the elementary basis, with zero permitted. The coefficient family in the displayed elementary expansion is independent of the finite number of colors. For degree zero the empty partition gives the unit basis element.
+
+## Source attribution
+
+Authors: Rafael S. González D’León, Michelle L. Wachs
+
+Location: Conjecture 6.21, part (2), arXiv:2608.08692v1, pages 49–50.
+
+González D’León and Wachs formulated the conjecture and proved the comparison for perfectly labeled chordal graphs in Corollary 6.20. The unrestricted comparison is posed as a conjecture in the fixed source.
+
+Previous manuscript commit: `47e598603b94cd32fe6169db939bbe977294cf3f`
+
+## 中文题面
+
+设 $G$ 为有 $n$ 个顶点、$k$ 个连通分量的有限图。对 $G$ 的每一个具有相同 $n$ 个顶点和相同 $k$ 个连通分量的子图 $H$，证明或否证其莫比乌斯对称函数的符号修正差
+
+$$(-1)^{n-k}(M_G(\mathbf{x})-M_H(\mathbf{x}))$$
+
+为初等正（e-正）。
+
+等价地，令 $d=n-k$，是否存在以 $d$ 的整数分拆 $\lambda\vdash d$ 为下标的非负整数 $a_\lambda$，满足下列等式？
+
+$$(-1)^d(M_G(\mathbf{x})-M_H(\mathbf{x}))=\sum_{\lambda\vdash d} a_\lambda e_\lambda(\mathbf{x})$$
+
+其中 $e_\lambda=\prod_{j=1}^{\ell(\lambda)}e_{\lambda_j}$，$e_j$ 为 $j$ 次初等对称函数。图允许不连通，且不要求为弦图或具有共同完美标号。
