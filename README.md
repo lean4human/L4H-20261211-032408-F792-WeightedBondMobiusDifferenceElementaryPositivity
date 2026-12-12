@@ -48,7 +48,7 @@ Location: Conjecture 6.21, part (2), arXiv:2608.08692v1, pages 49–50.
 
 González D’León and Wachs formulated the conjecture and proved the comparison for perfectly labeled chordal graphs in Corollary 6.20. The unrestricted comparison is posed as a conjecture in the fixed source.
 
-Previous manuscript commit: `47e598603b94cd32fe6169db939bbe977294cf3f`
+Previous manuscript commit: `9e70456d07c2d0693c070dc2051d22a961f374eb`
 
 ## 中文题面
 

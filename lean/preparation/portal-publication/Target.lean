@@ -49,7 +49,7 @@ def wishpool_target_prop : Prop := by
                 (mu : W → ℤ) : MvPolynomial (Fin r) ℤ :=
               ((Finset.univ : Finset W).filter (fun q => valid A q ∧ q.1 = p)).sum
                 (fun q =>
-                  MvPolynomial.C (mu q) *
+                  (MvPolynomial.C (mu q) : MvPolynomial (Fin r) ℤ) *
                     (Finset.univ : Finset (Fin r)).prod (fun c =>
                       (MvPolynomial.X c : MvPolynomial (Fin r) ℤ) ^
                         ((Finset.univ : Finset (Fin n)).sum
