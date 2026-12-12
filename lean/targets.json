@@ -24,6 +24,30 @@
           "value": "该猜想研究保留连通分量的添边操作下，符号修正莫比乌斯对称函数在初等基中的逐系数单调性。它把弦图比较推广到任意有限图，并加强单图初等正性猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "Disconnected graphs, isolated vertices, empty graphs and equality of the two graphs are allowed. In degree zero the empty partition indexes the unit. An elementary generator above the color count specializes to zero.",
+        "correspondence": {
+          "conclusion": "The ambient-graph invariant minus the subgraph invariant, multiplied by the sign for the common degree, has an elementary expansion with nonnegative integer coefficients.",
+          "correspondence": "Proposition Five point Three and the specialization formula on page thirty-two identify the finite polynomials with truncations of the symmetric functions. A common coefficient family in every truncation determines the full identity because each monomial has finite support.",
+          "definitions": "The target uses least-vertex representatives for connected partitions, weak-composition block weights, coordinatewise domination, the incidence Möbius recurrence and the maximal-element monomial sum.",
+          "hypotheses": "Both graphs are finite on the same vertex type. Every edge of the subgraph lies in the ambient graph. Equal component counts force the subgraph and ambient component partitions to agree.",
+          "reviewer": "site-review-XD8oftTQZBaOMcd6wCv0_WSdIbcYvHuvmL-IQGiIq5g",
+          "scope": "The second part is the original authors’ general spanning subgraph comparison. The first part concerns a single graph. The preceding corollary covers pairs of perfectly labeled chordal graphs.",
+          "source_statement": "Rafael S. González D’León and Michelle L. Wachs ask in Conjecture Six point Twenty-One, part two, whether the signed difference of Möbius symmetric functions of a graph and every spanning subgraph with the same component count is elementary-positive."
+        },
+        "dependencies": "The correspondence uses connected blocks, the weak compositions and weighted refinement in Section Five, zero-padding of lower intervals, the finite-variable identity and the integral elementary basis. Mathlib supplies finite sets, graphs and polynomials.",
+        "domains": "Finite simple graphs on a common relabeled vertex set, nonnegative integral color weights, integer incidence values and nonnegative integral coefficients in the elementary basis.",
+        "evidence": {
+          "audit_sha256": "e2a56f945a8ccd2009d8b327412968b70feb0d71fc95927640890cbfcda46a8f",
+          "owner_pull_request": 3,
+          "proposal_sha256": "c37fc2c1c02f6c8f4a093e535f688784fe0ce55540033c24ad0a7263562f21fd"
+        },
+        "nonvacuity": "Every graph admits its least-representative component map. The singleton weighted partition gives a bottom, and finite incidence recursion fixes all the Möbius values used in the sum.",
+        "preparer": "site-publication-f82e635302dcc3e93bfb38ff9a858696d4302668",
+        "reviewer": "site-review-XD8oftTQZBaOMcd6wCv0_WSdIbcYvHuvmL-IQGiIq5g",
+        "source_sha256": "e55e3c534109a3d41bcea52340441889a8b79f6150989f8109348c8b27114961",
+        "target_digest": "1080894f7d140cb6755ce3b51ec9e93bf0e10f9c67a2459fc002bd58170ee180"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "f82e635302dcc3e93bfb38ff9a858696d4302668",
         "sha256": "e55e3c534109a3d41bcea52340441889a8b79f6150989f8109348c8b27114961"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1080894f7d140cb6755ce3b51ec9e93bf0e10f9c67a2459fc002bd58170ee180"
     }
   }
